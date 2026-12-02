@@ -10,6 +10,14 @@
     state: started
     enabled: true
 
+- name: Ensure NGINX loads enabled sites
+  ansible.builtin.lineinfile:
+    path: /etc/nginx/nginx.conf
+    line: "    include /etc/nginx/sites-enabled/*;"
+    insertafter: 'include /etc/nginx/conf.d/\*.conf;'
+    state: present
+  notify: Restart NGINX
+
 - name: Install NGINX configuration
   ansible.builtin.template:
     src: forgevitahq.conf.j2
