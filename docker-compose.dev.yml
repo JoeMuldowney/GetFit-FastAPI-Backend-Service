@@ -1,3 +1,4 @@
+# to make run docker compose -f docker-compose.dev.yml --env-file .env-d up --build -d
 services:
   backend:
     build:
@@ -12,8 +13,22 @@ services:
 
     volumes:
       - ./getfit:/app/getfit
-
     env_file:
-      - .env
+      - .env-d
 
     restart: unless-stopped
+  postgres:
+    image: postgres:16
+    container_name: postgres-fit-dev
+
+    environment:
+      POSTGRES_USER: ${DBUSER}
+      POSTGRES_PASSWORD: ${DBPASS}
+      POSTGRES_DB: ${DBNAME}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_test_data:

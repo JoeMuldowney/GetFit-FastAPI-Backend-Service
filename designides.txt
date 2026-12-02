@@ -1,0 +1,11 @@
+Add tags for food group, can have multiple tags, allow look up by the foodgroups tag
+
+Home page ideas
+- show recents activity in the app
+- show a tracker for any currently goals set
+- add a reminder or notification (optionals)
+- cool image
+- add external links to fitness stuff (optional)
+
+- use line graphs for dailiy, weekly and monthy goals like calories and water consuimption
+- add a body weight tracker

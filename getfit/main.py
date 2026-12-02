@@ -16,7 +16,7 @@ from .services.drinkservice import DrinkService
 from .services.jwtservice import get_current_user, get_current_user_data
 
 from .dto.authapi import MemberRegister, RegisterResponse, PersonFind, LoginResponse, MemberResponse
-from .dto.foodlapi import AddFood
+from .dto.foodlapi import NutrientInput, FoodCreate, FoodNutrition
 from .dto.drinkapi import AddDrink
 
 
@@ -25,7 +25,8 @@ app = FastAPI()
 
 # CORS setup
 origins = [
-    # "http://localhost:5173",   # Local development
+    "http://localhost:5173",   # Local development
+    "http://localhost:8000"
     "https://forgevitahq.com", # Production frontend
     "https://www.forgevitahq.com",
 ]
@@ -81,7 +82,7 @@ def get_me(user = Depends(get_current_user_data)):
 
 @app.post("/api/food")
 def add_food(
-        food: AddFood,
+        food: FoodCreate,
         user_id: int = Depends(get_current_user),
         service: FoodService = Depends(get_food_service)
 ):

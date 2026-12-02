@@ -1,19 +1,19 @@
 from sqlalchemy.orm import Session
-from getfit.model.food_model import Foods
+from getfit.model.foods.food_model import Foods
 
 class FoodRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def create_food(self, food: list[Foods] ) -> bool:
+    def create_food(self, food: Foods) -> Foods:
         try:
-            self.db.add_all(food)
+            self.db.add(food)
             self.db.commit()
-            return True
+            self.db.refresh(food)
+            return food
         except Exception:
             self.db.rollback()
-            return False
-
+            raise
 
 
 

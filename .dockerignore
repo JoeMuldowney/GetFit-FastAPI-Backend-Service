@@ -5,6 +5,7 @@ __pycache__
 .pytest_cache
 *.pyc
 .env/
+.env-d
 tests
 secrets/
 terraform.tfvars
@@ -15,3 +16,4 @@ infa_conf/
 ansible.cfg
 group_vars/
 *.zip
+migrations/

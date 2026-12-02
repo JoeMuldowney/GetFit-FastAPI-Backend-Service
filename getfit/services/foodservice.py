@@ -1,8 +1,8 @@
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timezone
 
-from getfit.dto.foodlapi import AddFood
-from getfit.model.food_model import Foods
+from getfit.dto.foodlapi import FoodCreate
+from getfit.model.foods.food_model import Foods
+from getfit.model.foods.food_nutrient import FoodNutrients
 from getfit.repository.food_repo import FoodRepository
 
 
@@ -10,19 +10,28 @@ class FoodService:
     def __init__(self, repo: FoodRepository):
         self.repo = repo
 
-    def add_a_food(self, food: AddFood, user_id: int):
-        if not food.food_items:
-            raise ValueError('fooditems not provided')
-        total_food =[]
-        for foodname, foodamount in food.food_items.items():
-            if foodname.strip() == "" or foodamount <= 0:
-                continue
-            total_food.append(
-                Foods(
-                    foodname=foodname,
-                    foodamount=foodamount,
-                    user_id=user_id,
-                    daytime=datetime.now(ZoneInfo("America/New_York"))
+    def add_food(self, food: FoodCreate, user_id: int):
+        food_record = Foods(
+            name=food.name,
+            food_group=food.food_group,
+            servings=food.serving_size,
+            unit=food.serving_unit,
+            calories=food.nutrition.calories,
+            proteins=food.nutrition.protein,
+            fats=food.nutrition.total_fat,
+            carbohydrates=food.nutrition.carbohydrates,
+            source=food.source,
+            barcode=food.barcode,
+            user_id=user_id,
+            created_at=datetime.now(timezone.utc),
+        )
+
+        for nutrient in food.nutrition.nutrients:
+            food_record.nutrients.append(
+                FoodNutrients(
+                    nutrient_id=nutrient.nutrient_id,
+                    amount=nutrient.amount,
                 )
             )
-        return self.repo.create_food(total_food)
+
+        return self.repo.create_food(food_record)
