@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional
 
 
@@ -12,7 +12,7 @@ class FoodNutrition(BaseModel):
     protein: Optional[float] = None
     carbohydrates: Optional[float] = None
     total_fat: Optional[float] = None
-    nutrients: list[NutrientInput] = []
+    nutrients: list[NutrientInput] = Field(default_factory=list)
 
 
 class FoodCreate(BaseModel):

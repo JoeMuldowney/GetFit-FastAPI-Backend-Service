@@ -7,11 +7,11 @@ from fastapi import status
 from .db.connection import get_db, engine, Base
 
 from .repository.members_repo import PersonRepository
-from .repository.food_repo import FoodRepository
+from .repository.nutrition_repo import NutritionRepository
 from .repository.drink_repo import DrinkRepository
 
 from .services.authservice import PersonService
-from .services.foodservice import FoodService
+from .services.nutritionservice import NutritionService
 from .services.drinkservice import DrinkService
 from .services.jwtservice import get_current_user, get_current_user_data
 
@@ -20,13 +20,14 @@ from .dto.foodlapi import NutrientInput, FoodCreate, FoodNutrition
 from .dto.drinkapi import AddDrink
 
 
+
 Base.metadata.create_all(bind=engine)
 app = FastAPI()
 
 # CORS setup
 origins = [
     "http://localhost:5173",   # Local development
-    "http://localhost:8000"
+    "http://localhost:8000",
     "https://forgevitahq.com", # Production frontend
     "https://www.forgevitahq.com",
 ]
@@ -43,8 +44,8 @@ def get_service(db: Session = Depends(get_db)):
     return PersonService(repo)
 
 def get_food_service(db: Session = Depends(get_db)):
-    repo = FoodRepository(db)
-    return FoodService(repo)
+    repo = NutritionRepository(db)
+    return NutritionService(repo)
 
 def get_drink_service(db: Session = Depends(get_db)):
     repo = DrinkRepository(db)
@@ -84,10 +85,10 @@ def get_me(user = Depends(get_current_user_data)):
 def add_food(
         food: FoodCreate,
         user_id: int = Depends(get_current_user),
-        service: FoodService = Depends(get_food_service)
+        service: NutritionService = Depends(get_food_service)
 ):
     try:
-        return service.add_a_food(food, user_id)
+        return service.add_food(food, user_id)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 

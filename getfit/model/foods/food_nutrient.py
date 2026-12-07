@@ -1,5 +1,6 @@
 from sqlalchemy import Column, Integer, Float, ForeignKey
 from sqlalchemy.orm import relationship
+
 from getfit.db.connection import Base
 
 
@@ -13,5 +14,17 @@ class FoodNutrients(Base):
 
     amount = Column(Float, nullable=False)
 
-    food = relationship("Foods", back_populates="nutrients")
-    nutrient = relationship("Nutrients", back_populates="foods")
+    food = relationship(
+        "Foods",
+        back_populates="nutrients"
+    )
+
+    nutrient = relationship(
+        "Nutrients",
+        back_populates="foods"
+    )
+
+
+
+
+
