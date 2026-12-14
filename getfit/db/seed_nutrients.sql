@@ -1,16 +1,5 @@
 -- GetFit nutrient catalog seed
 -- PostgreSQL
---
--- Assumptions:
---   1. The nutrients table has: id, key, name, unit, category, basis_unit.
---   2. The nutrients table is empty when this script is first run.
---   3. Nutrient amounts entered in GetFit are measured per food serving.
---
--- Add the key column with an Alembic migration before running this script:
---   key VARCHAR(100) NOT NULL UNIQUE
---
--- Explicit IDs are used so they match the IDs in the accompanying
--- TypeScript catalog. Do not change these IDs independently in either place.
 
 INSERT INTO nutrients (id, key, name, unit, category, basis_unit)
 VALUES

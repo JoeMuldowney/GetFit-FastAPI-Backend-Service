@@ -11,3 +11,4 @@ terraform.tfvars
 ansible.cfg
 group_vars/
 *.zip
+node_modules/
