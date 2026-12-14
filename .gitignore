@@ -3,7 +3,6 @@ __pycache__/
 *.env
 *.env-d
 .idea/
-.dockerignore
 secrets/
 terraform.tfvars
 *.tfstate
