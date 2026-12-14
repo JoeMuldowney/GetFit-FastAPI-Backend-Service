@@ -144,16 +144,21 @@ def test_get_me():
     app.dependency_overrides[get_current_user_data] = lambda: {
         "username": "john123",
         "fname": "John",
-        "lname": "Doe"
+        "lname": "Doe",
+        "email": "john@example.com"
     }
 
-    response = client.get("/api/me")
+    try:
+        response = client.get("/api/me")
 
-    assert response.status_code == 200
-    data = response.json()
+        assert response.status_code == 200
 
-    assert data["username"] == "john123"
-    assert data["fname"] == "John"
-    assert data["lname"] == "Doe"
+        data = response.json()
 
-    app.dependency_overrides.clear()
+        assert data["username"] == "john123"
+        assert data["fname"] == "John"
+        assert data["lname"] == "Doe"
+        assert data["email"] == "john@example.com"
+
+    finally:
+        app.dependency_overrides.clear()
