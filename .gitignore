@@ -11,5 +11,3 @@ terraform.tfvars
 ansible.cfg
 group_vars/
 *.zip
-env.py
-*.ini

@@ -13,3 +13,6 @@ class NutritionService:
                 raise ValueError("Food with this barcode already exists")
 
         return self.repo.create_food(food, user_id)
+
+    def get_all_nutrients(self):
+        return self.repo.get_all_nutrients()

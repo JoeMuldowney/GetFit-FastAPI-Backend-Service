@@ -1,12 +1,16 @@
 from sqlalchemy.orm import Session
 from getfit.model.foods.food_model import Foods
+from getfit.model.foods.nutrient import Nutrients
+from getfit.model.foods.food_nutrient import FoodNutrients
+from getfit.dto.foodlapi import FoodCreate
+
 
 
 class NutritionRepository:
     def __init__(self, db: Session):
         self.db = db
 
-    def create_food(self, food: Foods, user_id: int) -> Foods:
+    def create_food(self, food: FoodCreate, user_id: int) -> Foods:
         try:
             food_record = Foods(
                 name=food.name,
@@ -17,12 +21,23 @@ class NutritionRepository:
                 proteins=food.nutrition.protein,
                 fats=food.nutrition.total_fat,
                 carbohydrates=food.nutrition.carbohydrates,
+                source=food.source,
+                barcode=food.barcode,
                 user_id=user_id,
             )
 
-            # Build FoodNutrients records here as well.
-
             self.db.add(food_record)
+            self.db.flush()
+
+            for nutrient in food.nutrition.nutrients:
+                nutrient_record = FoodNutrients(
+                    food_id=food_record.id,
+                    nutrient_id=nutrient.nutrient_id,
+                    amount=nutrient.amount,
+                )
+
+                self.db.add(nutrient_record)
+
             self.db.commit()
             self.db.refresh(food_record)
 
@@ -32,6 +47,13 @@ class NutritionRepository:
             self.db.rollback()
             raise
 
+    def get_all_nutrients(self):
+        return (
+            self.db.query(Nutrients)
+            .order_by(Nutrients.category, Nutrients.name)
+            .all()
+        )
+"""
     def get_food_by_id(self, food_id: int) -> Foods | None:
         return (
             self.db.query(Foods)
@@ -45,3 +67,4 @@ class NutritionRepository:
             .filter(Foods.barcode == barcode)
             .first()
         )
+"""

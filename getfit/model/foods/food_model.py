@@ -1,6 +1,7 @@
 from sqlalchemy import Column, Integer, String, Float, DateTime, ForeignKey
 from sqlalchemy.orm import relationship
 from getfit.db.connection import Base
+from datetime import datetime, timezone
 
 class Foods(Base):
     __tablename__ = "food"
@@ -21,7 +22,11 @@ class Foods(Base):
     source = Column(String(50), default="manual")
     barcode = Column(String(50), unique=True, nullable=True)
 
-    created_at = Column(DateTime)
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        nullable=False
+    )
     user_id = Column(Integer, ForeignKey("member.id"), nullable=True)
 
     nutrients = relationship(

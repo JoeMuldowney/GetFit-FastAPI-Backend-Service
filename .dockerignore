@@ -16,5 +16,3 @@ infa_conf/
 ansible.cfg
 group_vars/
 *.zip
-migrations/
-*.ini

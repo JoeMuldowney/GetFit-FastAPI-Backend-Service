@@ -4,6 +4,7 @@ from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from fastapi import status
 
+
 from .db.connection import get_db, engine, Base
 
 from .repository.members_repo import PersonRepository
@@ -16,7 +17,7 @@ from .services.drinkservice import DrinkService
 from .services.jwtservice import get_current_user, get_current_user_data
 
 from .dto.authapi import MemberRegister, RegisterResponse, PersonFind, LoginResponse, MemberResponse
-from .dto.foodlapi import NutrientInput, FoodCreate, FoodNutrition
+from .dto.foodlapi import NutrientInput, FoodCreate, FoodNutrition, NutrientResponse
 from .dto.drinkapi import AddDrink
 
 
@@ -99,6 +100,15 @@ def add_drink(
 ):
     try:
         return service.add_a_drink(drink)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.get("/api/nutrients", response_model=list[NutrientResponse])
+def get_nutrients(
+        service: NutritionService = Depends(get_food_service)
+):
+    try:
+        return service.get_all_nutrients()
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 

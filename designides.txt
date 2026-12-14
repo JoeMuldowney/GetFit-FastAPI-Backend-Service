@@ -9,3 +9,4 @@ Home page ideas
 
 - use line graphs for dailiy, weekly and monthy goals like calories and water consuimption
 - add a body weight tracker
+-add tracker for an excersie type over time

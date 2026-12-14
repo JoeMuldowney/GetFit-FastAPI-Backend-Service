@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from typing import Optional
 
 
@@ -23,3 +23,13 @@ class FoodCreate(BaseModel):
     nutrition: FoodNutrition
     source: str = "manual"
     barcode: Optional[str] = None
+
+class NutrientResponse(BaseModel):
+    id: int
+    key: str
+    name: str
+    unit: str
+    category: str
+    basis_unit: str
+
+    model_config = ConfigDict(from_attributes=True)
