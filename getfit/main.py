@@ -17,7 +17,7 @@ from .services.drinkservice import DrinkService
 from .services.jwtservice import get_current_user, get_current_user_data
 
 from .dto.authapi import MemberRegister, RegisterResponse, PersonFind, LoginResponse, MemberResponse
-from .dto.foodlapi import NutrientInput, FoodCreate, FoodNutrition, NutrientResponse
+from .dto.foodlapi import FoodCreate, NutrientResponse
 from .dto.drinkapi import AddDrink
 
 
