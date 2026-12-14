@@ -4,20 +4,22 @@ from fastapi import HTTPException
 from sqlalchemy.orm import Session
 from fastapi import status
 
+
 from .db.connection import get_db, engine, Base
 
 from .repository.members_repo import PersonRepository
-from .repository.food_repo import FoodRepository
+from .repository.nutrition_repo import NutritionRepository
 from .repository.drink_repo import DrinkRepository
 
 from .services.authservice import PersonService
-from .services.foodservice import FoodService
+from .services.nutritionservice import NutritionService
 from .services.drinkservice import DrinkService
 from .services.jwtservice import get_current_user, get_current_user_data
 
 from .dto.authapi import MemberRegister, RegisterResponse, PersonFind, LoginResponse, MemberResponse
-from .dto.foodlapi import AddFood
+from .dto.foodlapi import NutrientInput, FoodCreate, FoodNutrition, NutrientResponse
 from .dto.drinkapi import AddDrink
+
 
 
 Base.metadata.create_all(bind=engine)
@@ -25,7 +27,8 @@ app = FastAPI()
 
 # CORS setup
 origins = [
-    # "http://localhost:5173",   # Local development
+    "http://localhost:5173",   # Local development
+    "http://localhost:8000",
     "https://forgevitahq.com", # Production frontend
     "https://www.forgevitahq.com",
 ]
@@ -42,8 +45,8 @@ def get_service(db: Session = Depends(get_db)):
     return PersonService(repo)
 
 def get_food_service(db: Session = Depends(get_db)):
-    repo = FoodRepository(db)
-    return FoodService(repo)
+    repo = NutritionRepository(db)
+    return NutritionService(repo)
 
 def get_drink_service(db: Session = Depends(get_db)):
     repo = DrinkRepository(db)
@@ -81,12 +84,12 @@ def get_me(user = Depends(get_current_user_data)):
 
 @app.post("/api/food")
 def add_food(
-        food: AddFood,
+        food: FoodCreate,
         user_id: int = Depends(get_current_user),
-        service: FoodService = Depends(get_food_service)
+        service: NutritionService = Depends(get_food_service)
 ):
     try:
-        return service.add_a_food(food, user_id)
+        return service.add_food(food, user_id)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -97,6 +100,15 @@ def add_drink(
 ):
     try:
         return service.add_a_drink(drink)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.get("/api/nutrients", response_model=list[NutrientResponse])
+def get_nutrients(
+        service: NutritionService = Depends(get_food_service)
+):
+    try:
+        return service.get_all_nutrients()
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 

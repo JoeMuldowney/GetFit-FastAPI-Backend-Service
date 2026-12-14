@@ -90,6 +90,13 @@ for local dev without docker:
   - 
 for local dev with docker
   - docker compose -f docker-compose.dev.yml up -d --build
+
+### Dev Migrations
+  - alembic revision --autogenerate -m "add note here"
+  - alembic upgrade head # apply migration
+  - alembic current # verify migration status
+  - alembic history # show migration history
+
 # Coming soon
 
 ### Frontend Setup

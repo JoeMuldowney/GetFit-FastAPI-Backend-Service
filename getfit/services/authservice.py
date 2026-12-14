@@ -35,6 +35,7 @@ class PersonService:
             "username": user.username,
             "fname": user.fname,
             "lname": user.lname,
+            "email": user.email,
         })
 
         return {

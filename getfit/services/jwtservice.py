@@ -93,6 +93,7 @@ def get_current_user_data(token: str = Depends(oauth2_scheme)):
             "username": payload.get("username"),
             "fname": payload.get("fname"),
             "lname": payload.get("lname"),
+            "email": payload.get("email"),
         }
 
     except ExpiredSignatureError:
