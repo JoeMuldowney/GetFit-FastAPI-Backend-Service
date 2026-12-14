@@ -5,6 +5,15 @@ from sqlalchemy import pool
 
 from alembic import context
 from getfit.db.connection import Base, SQLALCHEMY_DATABASE_URL
+
+# Import all models so SQLAlchemy registers their tables
+from getfit.model.member_model import Members # noqa: F401
+from getfit.model.drink_model import Drinks # noqa: F401
+from getfit.model.foods.food_model import Foods # noqa: F401
+from getfit.model.foods.food_nutrient import FoodNutrients # noqa: F401
+from getfit.model.foods.nutrient import Nutrients # noqa: F401
+
+
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
@@ -22,16 +31,6 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-
-# Import all models so SQLAlchemy registers their tables
-from getfit.model.member_model import Members
-from getfit.model.drink_model import Drinks
-from getfit.model.foods.food_model import Foods
-from getfit.model.foods.food_nutrient import FoodNutrients
-from getfit.model.foods.nutrient import Nutrients
-
-
-
 
 target_metadata = Base.metadata
 
